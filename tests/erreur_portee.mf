@@ -1,0 +1,2 @@
+(* Erreur volontaire : y n'est pas déclaré *)
+let a = y + 1;

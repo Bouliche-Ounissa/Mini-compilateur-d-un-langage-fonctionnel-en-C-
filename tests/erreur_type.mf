@@ -1,0 +1,2 @@
+(* Erreur volontaire : on additionne un int et un bool *)
+let a = 1 + true;

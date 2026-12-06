@@ -1,0 +1,100 @@
+; ===== Code à trois adresses (code intermédiaire) =====
+
+function __lambda1(n)  ; captures: []
+    t1 = n + 1
+    return t1
+end __lambda1
+
+function __lambda2(a)  ; captures: []
+    t1 = closure __lambda3 [a]
+    return t1
+end __lambda2
+
+function __lambda3(b)  ; captures: [a]
+    t1 = a + b
+    return t1
+end __lambda3
+
+function fact(n_1)  ; captures: []
+    t1 = n_1 <= 1
+    ifFalse t1 goto L1
+    t2 = 1
+    goto L2
+  L1:
+    t3 = n_1 - 1
+    param t3
+    t4 = call fact, 1
+    t5 = n_1 * t4
+    t2 = t5
+  L2:
+    return t2
+end fact
+
+function __lambda4(k)  ; captures: []
+    t1 = k * 2
+    return t1
+end __lambda4
+
+function __lambda5(k_1)  ; captures: [a_1]
+    t1 = k_1 + a_1
+    return t1
+end __lambda5
+
+main:
+    ; déclaration : let x (ligne 2)
+    x = 5
+    ; déclaration : let pi (ligne 3)
+    pi = 3.14
+    ; déclaration : let y (ligne 4)
+    t1 = 4 * 2
+    t2 = 3 + t1
+    y = t2
+    ; déclaration : let ok (ligne 5)
+    t3 = x < y
+    ok = t3
+    ; déclaration : let ratio (ligne 6)
+    t4 = pi *. 2.0
+    ratio = t4
+    ; déclaration : let inc (ligne 9)
+    t5 = closure __lambda1 []
+    inc = t5
+    ; déclaration : let add (ligne 10)
+    t6 = closure __lambda2 []
+    add = t6
+    ; fonction récursive fact définie ci-dessus (ligne 13)
+    ; déclaration : let r1 (ligne 16)
+    param 10
+    t7 = call inc, 1
+    r1 = t7
+    ; déclaration : let r2 (ligne 17)
+    param 3
+    t8 = call add, 1
+    param 4
+    t9 = call t8, 1
+    r2 = t9
+    ; déclaration : let r3 (ligne 18)
+    param 5
+    t10 = call fact, 1
+    r3 = t10
+    ; expression (ligne 19)
+    t11 = closure __lambda4 []
+    param 21
+    t12 = call t11, 1
+    print t12
+    ; déclaration : let z (ligne 22)
+    a_1 = 2
+    t13 = closure __lambda5 [a_1]
+    param x
+    t14 = call t13, 1
+    z = t14
+    ; déclaration : let flag (ligne 23)
+    t15 = x > 2
+    ifFalse t15 goto L3
+    t16 = 1
+    goto L4
+  L3:
+    t16 = 0
+  L4:
+    flag = t16
+end main
+

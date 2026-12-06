@@ -1,0 +1,23 @@
+(* Programme d'exemple du mini-langage fonctionnel *)
+let x : int = 5;
+let pi : float = 3.14;
+let y = 3 + 4 * 2;
+let ok = x < y;
+let ratio = pi * 2.0;
+
+(* fonctions anonymes *)
+let inc = fun n -> n + 1;
+let add = fun a -> fun b -> a + b;
+
+(* fonction récursive : factorielle *)
+let rec fact (n : int) : int = if n <= 1 then 1 else n * fact (n - 1);
+
+(* applications de fonctions *)
+let r1 = inc 10;
+let r2 = add 3 4;
+let r3 = fact 5;
+(fun k -> k * 2) 21;
+
+(* let ... in, if, et fermeture (la lambda capture la variable a) *)
+let z = let a = 2 in (fun k -> k + a) x;
+let flag = if x > 2 then 1 else 0;
